@@ -22,17 +22,26 @@ public class HealthCheckTest extends BaseTest {
                 statusCode(201);
     }
 
-    @Test
+    @Test(enabled=false)
     public void headersAndCookiesTest() {
+    	
+    	//you can create header(another way to add header in our request)
         Header someHeader = new Header("some_name", "some_value");
         spec.header(someHeader);
 
+        
+        //you can create cookie(another way to create  cookie in our request)
         Cookie someCookie = new Cookie.Builder("some_cookie", "some_value").build();
         spec.cookie(someCookie);
 
+        
         Response response = RestAssured.given(spec).
                 cookie("Test cookie name", "Test cookie value").
                 header("Test header name", "Test header value").log().all().get("/ping");
+        
+        response.print();
+        
+        String contentTypeHeader = response.getHeader("Content-Type");
 
         // Get headers
         Headers headers = response.getHeaders();

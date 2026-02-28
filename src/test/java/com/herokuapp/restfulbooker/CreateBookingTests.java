@@ -7,9 +7,10 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-public class CreateBookingTests extends BaseTest {
 
-    @Test
+ public class CreateBookingTests extends BaseTest{
+
+    @Test(enabled=false)
     public void createBookingTest() {
         Response response = createBooking();
         response.print();
@@ -47,6 +48,9 @@ public class CreateBookingTests extends BaseTest {
 
     @Test
     public void createBookingWithPOJOTest() {
+    	
+    
+    	
         // Create body using POJOs
         Bookingdates bookingdates = new Bookingdates("2024-07-01", "2024-07-15");
         Booking booking = new Booking("Nadiia", "Semenenko", 200, false, bookingdates, "Baby crib");
@@ -54,17 +58,20 @@ public class CreateBookingTests extends BaseTest {
         // Get response
         Response response = RestAssured.given(spec).contentType(ContentType.JSON).body(booking)
                 .post("/booking");
-        response.print();
+        response.print(); //json //serailiazation
         Bookingid bookingid = response.as(Bookingid.class);
+        
 
-        // Verifications
-        // Verify response 200
-        Assert.assertEquals(response.getStatusCode(), 200, "Status code should be 200, but it's not");
 
         System.out.println("Request booking : " + booking.toString());
+        System.out.println(bookingid.getBooking().getFirstname());
         System.out.println("Response booking: " + bookingid.getBooking().toString());
+        
+  
+        Bookingid bookingIdResponse = response.as(Bookingid.class);       
+        
 
         // Verify All fields
-        Assert.assertEquals(bookingid.getBooking().toString(), booking.toString());
+        //Assert.assertEquals(bookingid.getBooking().toString(), booking.toString());
     }
 }

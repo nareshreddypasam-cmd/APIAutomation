@@ -10,10 +10,12 @@ import org.testng.annotations.BeforeMethod;
 
 public class BaseTest {
     protected RequestSpecification spec;
+    
+   
 
     @BeforeMethod
     public void setUp() {
-        spec = new RequestSpecBuilder().
+    	 spec = new RequestSpecBuilder().
                 setBaseUri("https://restful-booker.herokuapp.com").
                 build();
     }
@@ -35,6 +37,12 @@ public class BaseTest {
         // Get response
         Response response = RestAssured.given(spec).contentType(ContentType.JSON).
                 body(body.toString()).post("/booking");
+        System.out.println("======= CREATE BOOKING RESPONSE =======");
+        System.out.println("Status Code   : " + response.getStatusCode());
+        System.out.println("Full Response : ");
+        response.prettyPrint();   // ← prints full JSON beautifully!
+        System.out.println("=======================================");
+
         return response;
     }
 }

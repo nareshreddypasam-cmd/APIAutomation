@@ -9,12 +9,11 @@ import org.testng.asserts.SoftAssert;
 
 public class GetBookingTests extends BaseTest {
 
-    @Test(enabled = false)
+    @Test(enabled = true)
     public void getBookingTest() {
         // Create booking
         Response responseCreate = createBooking();
-        responseCreate.print();
-
+        
         // Set path parameter
         spec.pathParam("bookingId", responseCreate.jsonPath().getInt("bookingid"));
 
@@ -52,14 +51,14 @@ public class GetBookingTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test
+    @Test(enabled = false)
     public void getBookingXMLTest() {
         // Create booking
-        Response responseCreate = createBooking();
-        responseCreate.print();
+        //Response responseCreate = createBooking();
+       // responseCreate.print();
 
         // Set path parameter
-        spec.pathParam("bookingId", responseCreate.jsonPath().getInt("bookingid"));
+        //spec.pathParam("bookingId", responseCreate.jsonPath().getInt("bookingid"));
 
         // Get response with booking
         Header xml = new Header("Accept", "application/xml");

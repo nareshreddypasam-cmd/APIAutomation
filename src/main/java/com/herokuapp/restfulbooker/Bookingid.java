@@ -20,7 +20,7 @@ public class Bookingid {
     public void setBookingid(int bookingid) {
         this.bookingid = bookingid;
     }
-
+    
     public Booking getBooking() {
         return booking;
     }

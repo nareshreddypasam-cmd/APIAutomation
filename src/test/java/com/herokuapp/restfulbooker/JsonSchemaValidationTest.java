@@ -1,0 +1,36 @@
+package com.herokuapp.restfulbooker;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+import org.testng.annotations.Test;
+import static org.hamcrest.Matchers.*;
+
+
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+
+public class JsonSchemaValidationTest extends  BaseTest{
+	@Test
+	public void validateResponseWithJsonSchema() {
+
+	    Bookingdates bookingdates = new Bookingdates("2024-07-01", "2024-07-15");
+	    Booking booking = new Booking("Nadiia", "Semenenko", 200, false, bookingdates, "Baby crib");
+
+	    Response response = RestAssured
+	            .given(spec)
+	            .contentType(ContentType.JSON)
+	            .body(booking)
+	            .post("/booking")
+	            .then()
+	            .statusCode(200)
+	            .body("booking.firstname", equalTo("Nadiia"))  // ✅ correct path + correct name
+	            .extract().response();                          // ✅ correct extraction
+
+	    response.prettyPrint();
+
+	    response.then()
+	            .body(matchesJsonSchemaInClasspath("Schema.json"));
+
+	    System.out.println("✅ JSON Schema validation passed!");
+	}
+}
